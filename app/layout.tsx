@@ -4,8 +4,6 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import { LiveChat } from '@/components/live-chat'
-
 const inter = Inter({ 
   subsets: ['latin'],
   variable: '--font-inter'
@@ -17,14 +15,13 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: 'NexusConnect | Enterprise Call Center & IT Solutions',
-  description: 'Industry-leading call center services and IT solutions. 24/7 support, 99.9% uptime, and enterprise-grade technology for businesses of all sizes.',
-  keywords: ['call center', 'IT solutions', 'customer support', 'help desk', 'enterprise technology', 'managed services'],
-  generator: 'v0.app',
+  title: 'Praraj Consulting Services | Healthcare, Language & Technology Solutions',
+  description: 'Praraj Consulting Services helps healthcare providers, businesses, and organizations streamline operations through Medical Transcription, Medical Coding, Language Translation, Call Center Services, and Technology Consulting.',
+  keywords: ['medical transcription', 'medical coding', 'language translation', 'call center services', 'technology consulting', 'healthcare services', 'Praraj', 'consulting'],
 }
 
 export const viewport: Viewport = {
-  themeColor: '#3b5eff',
+  themeColor: '#0d9488',
   width: 'device-width',
   initialScale: 1,
 }
@@ -42,7 +39,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <LiveChat />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

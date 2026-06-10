@@ -2,22 +2,21 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { 
   Menu, 
   X, 
-  Phone, 
+  Mail, 
   ChevronDown,
-  Headphones,
-  Server,
-  Shield,
-  Clock
+  FileText,
+  Code2,
+  Languages,
+  Cpu,
+  Headphones
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import logoImage from "@/app/images/logo.png"
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -25,17 +24,16 @@ const navigation = [
     name: "Services", 
     href: "/services",
     children: [
-      { name: "Call Center Services", href: "/services#call-center", icon: Headphones },
-      { name: "IT Support", href: "/services#it-support", icon: Server },
-      { name: "Managed Security", href: "/services#security", icon: Shield },
-      { name: "24/7 Help Desk", href: "/services#helpdesk", icon: Clock },
+      { name: "Medical Transcription", href: "/services#medical-transcription", icon: FileText },
+      { name: "Medical Coding", href: "/services#medical-coding", icon: Code2 },
+      { name: "Language Translation", href: "/services#language-translation", icon: Languages },
+      { name: "Call Center Services", href: "/services#call-center-services", icon: Headphones },
+      { name: "Technology Consulting", href: "/services#technology-consulting", icon: Cpu },
     ]
   },
-  { name: "About", href: "/about" },
-  { name: "Case Studies", href: "/case-studies" },
+  { name: "About Us", href: "/about" },
   { name: "Locations", href: "/locations" },
   { name: "FAQ", href: "/faq" },
-  { name: "Careers", href: "/careers" },
   { name: "Contact", href: "/contact" },
 ]
 
@@ -63,16 +61,11 @@ export function Header() {
       <div className="bg-primary text-primary-foreground py-2 text-sm">
         <div className="container mx-auto px-4 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4" />
-              <span className="font-medium">24/7 Support Available</span>
-            </div>
-            <span className="hidden sm:inline text-primary-foreground/80">|</span>
-            <span className="hidden sm:inline">99.9% Uptime SLA Guaranteed</span>
+            <span className="font-medium">Healthcare, Language & Technology Solutions</span>
           </div>
-          <a href="tel:1-800-NEXUS" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <Phone className="h-4 w-4" />
-            <span className="font-semibold">1-800-NEXUS</span>
+          <a href="mailto:support@praraj.org" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <Mail className="h-4 w-4" />
+            <span className="font-semibold hidden sm:inline">support@praraj.org</span>
           </a>
         </div>
       </div>
@@ -90,21 +83,15 @@ export function Header() {
           <nav className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3">
-              <div className="relative h-10 w-10 overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-border">
-                <Image
-                  src={logoImage}
-                  alt="NexusConnect logo"
-                  fill
-                  sizes="40px"
-                  className="object-contain p-1"
-                />
+              <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-primary flex items-center justify-center shadow-sm">
+                <span className="text-primary-foreground font-heading font-bold text-lg">P</span>
               </div>
               <div className="flex flex-col">
                 <span className="font-heading font-bold text-xl text-foreground tracking-tight">
-                  NexusConnect
+                  Praraj
                 </span>
-                <span className="text-xs text-muted-foreground -mt-1 hidden sm:block">
-                  Enterprise Solutions
+                <span className="text-[10px] text-muted-foreground -mt-1 hidden sm:block tracking-wider uppercase">
+                  Consulting Services
                 </span>
               </div>
             </Link>
@@ -165,15 +152,11 @@ export function Header() {
               ))}
             </div>
 
-            {/* CTA Buttons */}
+            {/* CTA Button */}
             <div className="hidden lg:flex items-center gap-3">
-              <Button variant="outline" asChild>
-                <Link href="/contact">Get a Quote</Link>
-              </Button>
               <Button asChild>
                 <Link href="/contact" className="flex items-center gap-2">
-                  <Phone className="h-4 w-4" />
-                  Talk to Sales
+                  Request Consultation
                 </Link>
               </Button>
             </div>
@@ -231,14 +214,10 @@ export function Header() {
                     )}
                   </div>
                 ))}
-                <div className="pt-4 flex flex-col gap-2">
-                  <Button variant="outline" asChild className="w-full">
-                    <Link href="/contact">Get a Quote</Link>
-                  </Button>
+                <div className="pt-4">
                   <Button asChild className="w-full">
-                    <Link href="/contact" className="flex items-center gap-2">
-                      <Phone className="h-4 w-4" />
-                      Talk to Sales
+                    <Link href="/contact">
+                      Request Consultation
                     </Link>
                   </Button>
                 </div>
